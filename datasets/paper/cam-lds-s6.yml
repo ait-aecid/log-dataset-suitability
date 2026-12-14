@@ -1,0 +1,27 @@
+name: cam-lds-s6
+groups: [CAM-LDS]
+
+logs:                             # the scenario archives from Zenodo, not extracted
+  - ../../data/cam-lds/scenario_6_macro_binary.zip
+  - ../../data/cam-lds/scenario_6_macro_cron.zip
+  - ../../data/cam-lds/scenario_6_plugin.zip
+  - ../../data/cam-lds/scenario_6_screensharing_binary.zip
+  - ../../data/cam-lds/scenario_6_screensharing_cron.zip
+host_level: [0, 1]                # host = <simulation>/<machine>
+binary_check_bytes: 512
+include: ["*/*/*.log", "*/*/*.log.*", "*/*/syslog", "*/*/syslog.[0-9]*", "*/*/messages", "*/*/debug", "*/*/dmesg"]
+exclude: ["*/journal/*", "*/suricata/*", "*/alerts/*", "*/configs/*", "*/templates/*", "*/__pycache__/*", "*/sysstat/*", "*.gz", "*.xz", "*.zip", "*.7z", "*.tar", "*.bz2", "*.journal", "*.pcap", "*.json", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.db", "*.sqlite", "*.pdf", "*.xlsx", "*.xls", "*.doc", "*.docx", "*.xml", "*.yml", "*.yaml", "*.ovpn", "*.pem", "*.crt", "*.key", "*.csr", "*.htm", "*.php", "*.sql", "*/faillog", "*/lastlog", "*/wtmp", "*/btmp", "*/btmp.1", "*/pacct"]
+year: 2025
+# One window per simulation: from the first to the last step start in
+# attacker/logs/attackmate.json, on every machine except attacker and wazuh.
+attack_windows:
+  - {start: 2025-12-09T10:46:25.607355+00:00, end: 2025-12-09T10:59:08.871964+00:00, hosts: [scenario_6_macro_binary/client, scenario_6_macro_binary/corpdns, scenario_6_macro_binary/inetfw, scenario_6_macro_binary/videoserver]}
+  - {start: 2025-12-10T09:54:26.718362+00:00, end: 2025-12-10T10:07:18.043200+00:00, hosts: [scenario_6_macro_cron/client, scenario_6_macro_cron/corpdns, scenario_6_macro_cron/inetfw, scenario_6_macro_cron/videoserver]}
+  - {start: 2025-12-11T09:17:18.887575+00:00, end: 2025-12-11T09:27:50.822795+00:00, hosts: [scenario_6_plugin/client, scenario_6_plugin/corpdns, scenario_6_plugin/inetfw, scenario_6_plugin/videoserver]}
+  - {start: 2025-12-10T15:02:35.701174+00:00, end: 2025-12-10T15:42:13.917526+00:00, hosts: [scenario_6_screensharing_binary/client, scenario_6_screensharing_binary/corpdns, scenario_6_screensharing_binary/inetfw, scenario_6_screensharing_binary/videoserver]}
+  - {start: 2025-12-10T16:51:29.494087+00:00, end: 2025-12-10T17:33:34.442113+00:00, hosts: [scenario_6_screensharing_cron/client, scenario_6_screensharing_cron/corpdns, scenario_6_screensharing_cron/inetfw, scenario_6_screensharing_cron/videoserver]}
+
+exclude_hosts: ["*/attacker"]
+min_enrichment: 2
+
+reference_techniques: [T1010, T1053.003, T1056.001, T1056.004, T1059.004, T1070.003, T1082, T1105, T1115, T1176, T1204.001, T1204.002, T1219, T1222.002, T1546, T1564.001, T1566.004, T1574.008]

@@ -1,0 +1,5 @@
+Mar  5 09:00:01 db CRON[811]: (postgres) CMD (pg_dump shop > /backup/shop.sql)
+Mar  5 09:30:01 db CRON[845]: (postgres) CMD (pg_dump shop > /backup/shop.sql)
+Mar  5 10:00:01 db CRON[902]: (postgres) CMD (pg_dump shop > /backup/shop.sql)
+Mar  5 10:15:44 db postgres[700]: LOG:  checkpoint complete
+Mar  5 10:30:01 db CRON[951]: (postgres) CMD (pg_dump shop > /backup/shop.sql)

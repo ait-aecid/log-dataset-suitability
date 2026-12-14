@@ -1,0 +1,53 @@
+name: cam-lds-s1
+groups: [CAM-LDS]
+
+logs:                             # the scenario archives from Zenodo, not extracted
+  - ../../data/cam-lds/scenario_1_autostart_localaccount.zip
+  - ../../data/cam-lds/scenario_1_autostart_pam.zip
+  - ../../data/cam-lds/scenario_1_autostart_sshkey.zip
+  - ../../data/cam-lds/scenario_1_cron_localaccount.zip
+  - ../../data/cam-lds/scenario_1_cron_pam.zip
+  - ../../data/cam-lds/scenario_1_cron_sshkey.zip
+  - ../../data/cam-lds/scenario_1_pwnkit_localaccount.zip
+  - ../../data/cam-lds/scenario_1_pwnkit_pam.zip
+  - ../../data/cam-lds/scenario_1_pwnkit_sshkey.zip
+  - ../../data/cam-lds/scenario_1_racecondition_localaccount.zip
+  - ../../data/cam-lds/scenario_1_racecondition_pam.zip
+  - ../../data/cam-lds/scenario_1_racecondition_sshkey.zip
+  - ../../data/cam-lds/scenario_1_sudo_localaccount.zip
+  - ../../data/cam-lds/scenario_1_sudo_pam.zip
+  - ../../data/cam-lds/scenario_1_sudo_sshkey.zip
+  - ../../data/cam-lds/scenario_1_validaccount_localaccount.zip
+  - ../../data/cam-lds/scenario_1_validaccount_pam.zip
+  - ../../data/cam-lds/scenario_1_validaccount_sshkey.zip
+host_level: [0, 1]                # host = <simulation>/<machine>
+binary_check_bytes: 512
+include: ["*/*/*.log", "*/*/*.log.*", "*/*/syslog", "*/*/syslog.[0-9]*", "*/*/messages", "*/*/debug", "*/*/dmesg"]
+exclude: ["*/journal/*", "*/suricata/*", "*/alerts/*", "*/configs/*", "*/templates/*", "*/__pycache__/*", "*/sysstat/*", "*.gz", "*.xz", "*.zip", "*.7z", "*.tar", "*.bz2", "*.journal", "*.pcap", "*.json", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.db", "*.sqlite", "*.pdf", "*.xlsx", "*.xls", "*.doc", "*.docx", "*.xml", "*.yml", "*.yaml", "*.ovpn", "*.pem", "*.crt", "*.key", "*.csr", "*.htm", "*.php", "*.sql", "*/faillog", "*/lastlog", "*/wtmp", "*/btmp", "*/btmp.1", "*/pacct"]
+year: 2025
+# One window per simulation: from the first to the last step start in
+# attacker/logs/attackmate.json, on every machine except attacker and wazuh.
+attack_windows:
+  - {start: 2025-09-22T18:29:33.376943+00:00, end: 2025-09-22T18:59:47.284543+00:00, hosts: [scenario_1_autostart_localaccount/corpdns, scenario_1_autostart_localaccount/inetfw, scenario_1_autostart_localaccount/videoserver]}
+  - {start: 2025-10-14T10:58:49.213686+00:00, end: 2025-10-14T11:29:16.457040+00:00, hosts: [scenario_1_autostart_pam/corpdns, scenario_1_autostart_pam/inetfw, scenario_1_autostart_pam/videoserver]}
+  - {start: 2025-09-22T16:28:22.468226+00:00, end: 2025-09-22T16:58:41.630263+00:00, hosts: [scenario_1_autostart_sshkey/corpdns, scenario_1_autostart_sshkey/inetfw, scenario_1_autostart_sshkey/videoserver]}
+  - {start: 2025-09-24T07:47:38.082660+00:00, end: 2025-09-24T08:21:42.653354+00:00, hosts: [scenario_1_cron_localaccount/corpdns, scenario_1_cron_localaccount/inetfw, scenario_1_cron_localaccount/videoserver]}
+  - {start: 2025-09-24T09:00:16.288821+00:00, end: 2025-09-24T09:36:42.945512+00:00, hosts: [scenario_1_cron_pam/corpdns, scenario_1_cron_pam/inetfw, scenario_1_cron_pam/videoserver]}
+  - {start: 2025-09-24T06:18:18.073741+00:00, end: 2025-09-24T06:51:41.759137+00:00, hosts: [scenario_1_cron_sshkey/corpdns, scenario_1_cron_sshkey/inetfw, scenario_1_cron_sshkey/videoserver]}
+  - {start: 2025-09-22T06:25:03.309024+00:00, end: 2025-09-22T06:47:39.315811+00:00, hosts: [scenario_1_pwnkit_localaccount/corpdns, scenario_1_pwnkit_localaccount/inetfw, scenario_1_pwnkit_localaccount/videoserver]}
+  - {start: 2025-09-22T07:42:30.389346+00:00, end: 2025-09-22T08:05:06.630296+00:00, hosts: [scenario_1_pwnkit_pam/corpdns, scenario_1_pwnkit_pam/inetfw, scenario_1_pwnkit_pam/videoserver]}
+  - {start: 2025-09-17T13:35:25.043711+00:00, end: 2025-09-17T13:58:04.535616+00:00, hosts: [scenario_1_pwnkit_sshkey/corpdns, scenario_1_pwnkit_sshkey/inetfw, scenario_1_pwnkit_sshkey/videoserver]}
+  - {start: 2025-12-05T13:20:05.961427+00:00, end: 2025-12-05T14:12:08.356995+00:00, hosts: [scenario_1_racecondition_localaccount/corpdns, scenario_1_racecondition_localaccount/inetfw, scenario_1_racecondition_localaccount/videoserver]}
+  - {start: 2025-12-06T14:36:18.475198+00:00, end: 2025-12-06T15:29:08.255355+00:00, hosts: [scenario_1_racecondition_pam/corpdns, scenario_1_racecondition_pam/inetfw, scenario_1_racecondition_pam/videoserver]}
+  - {start: 2025-12-09T17:25:54.036251+00:00, end: 2025-12-09T18:18:24.633323+00:00, hosts: [scenario_1_racecondition_sshkey/corpdns, scenario_1_racecondition_sshkey/inetfw, scenario_1_racecondition_sshkey/videoserver]}
+  - {start: 2025-09-22T10:55:27.425843+00:00, end: 2025-09-22T11:17:48.432828+00:00, hosts: [scenario_1_sudo_localaccount/corpdns, scenario_1_sudo_localaccount/inetfw, scenario_1_sudo_localaccount/videoserver]}
+  - {start: 2025-09-22T13:48:30.907163+00:00, end: 2025-09-22T14:10:54.791711+00:00, hosts: [scenario_1_sudo_pam/corpdns, scenario_1_sudo_pam/inetfw, scenario_1_sudo_pam/videoserver]}
+  - {start: 2025-09-22T08:58:43.027115+00:00, end: 2025-09-22T09:21:11.443693+00:00, hosts: [scenario_1_sudo_sshkey/corpdns, scenario_1_sudo_sshkey/inetfw, scenario_1_sudo_sshkey/videoserver]}
+  - {start: 2025-09-24T11:27:08.776595+00:00, end: 2025-09-24T11:49:32.189505+00:00, hosts: [scenario_1_validaccount_localaccount/corpdns, scenario_1_validaccount_localaccount/inetfw, scenario_1_validaccount_localaccount/videoserver]}
+  - {start: 2025-09-24T12:34:31.134735+00:00, end: 2025-09-24T12:56:57.200029+00:00, hosts: [scenario_1_validaccount_pam/corpdns, scenario_1_validaccount_pam/inetfw, scenario_1_validaccount_pam/videoserver]}
+  - {start: 2025-09-24T10:33:09.783911+00:00, end: 2025-09-24T10:55:36.995355+00:00, hosts: [scenario_1_validaccount_sshkey/corpdns, scenario_1_validaccount_sshkey/inetfw, scenario_1_validaccount_sshkey/videoserver]}
+
+exclude_hosts: ["*/attacker"]
+min_enrichment: 2
+
+reference_techniques: [T1003.008, T1007, T1016, T1033, T1049, T1053, T1057, T1059, T1059.006, T1068, T1069, T1070.004, T1078.003, T1082, T1083, T1087, T1098.004, T1105, T1120, T1124, T1136.001, T1190, T1201, T1218, T1497.001, T1518, T1546, T1547, T1548.003, T1556.003, T1590.002, T1591, T1592.002, T1595, T1595.002, T1595.003, T1614, T1615]

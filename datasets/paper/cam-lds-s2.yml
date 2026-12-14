@@ -1,0 +1,21 @@
+name: cam-lds-s2
+groups: [CAM-LDS]
+
+logs:                             # the scenario archives from Zenodo, not extracted
+  - ../../data/cam-lds/scenario_2_cron.zip
+  - ../../data/cam-lds/scenario_2_rootkit.zip
+host_level: [0, 1]                # host = <simulation>/<machine>
+binary_check_bytes: 512
+include: ["*/*/*.log", "*/*/*.log.*", "*/*/syslog", "*/*/syslog.[0-9]*", "*/*/messages", "*/*/debug", "*/*/dmesg"]
+exclude: ["*/journal/*", "*/suricata/*", "*/alerts/*", "*/configs/*", "*/templates/*", "*/__pycache__/*", "*/sysstat/*", "*.gz", "*.xz", "*.zip", "*.7z", "*.tar", "*.bz2", "*.journal", "*.pcap", "*.json", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.db", "*.sqlite", "*.pdf", "*.xlsx", "*.xls", "*.doc", "*.docx", "*.xml", "*.yml", "*.yaml", "*.ovpn", "*.pem", "*.crt", "*.key", "*.csr", "*.htm", "*.php", "*.sql", "*/faillog", "*/lastlog", "*/wtmp", "*/btmp", "*/btmp.1", "*/pacct"]
+year: 2025
+# One window per simulation: from the first to the last step start in
+# attacker/logs/attackmate.json, on every machine except attacker and wazuh.
+attack_windows:
+  - {start: 2025-10-01T10:14:14.955559+00:00, end: 2025-10-01T10:35:06.286635+00:00, hosts: [scenario_2_cron/corpdns, scenario_2_cron/inetfw, scenario_2_cron/videoserver]}
+  - {start: 2025-10-01T11:33:01.085449+00:00, end: 2025-10-01T11:45:03.093818+00:00, hosts: [scenario_2_rootkit/corpdns, scenario_2_rootkit/inetfw, scenario_2_rootkit/videoserver]}
+
+exclude_hosts: ["*/attacker"]
+min_enrichment: 2
+
+reference_techniques: [T1003, T1003.008, T1005, T1007, T1014, T1016, T1018, T1021, T1021.004, T1041, T1046, T1049, T1057, T1070.004, T1071.001, T1074.001, T1083, T1105, T1201, T1543.002, T1547, T1560.001, T1564, T1569, T1573, T1573.001, T1574]

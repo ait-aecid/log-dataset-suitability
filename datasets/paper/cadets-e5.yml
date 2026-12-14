@@ -1,0 +1,23 @@
+name: cadets-e5
+groups: [CADETS]
+
+format: cdm
+logs: ../../data/cadets              # the Avro parts of ta1-cadets-1 (E5, CDM 20)
+# bin.116 holds the 2019-05-17 attack; bin.86 the same hour on 2019-05-15, an attack-free
+# day, as background; bin.99 only supplies network objects for resolving addresses.
+include: ["*ta1-cadets-1-e5-official-2.bin.116.gz", "*ta1-cadets-1-e5-official-2.bin.99.gz",
+          "*ta1-cadets-1-e5-official-2.bin.86.gz"]
+# Both attack windows plus 2 minutes on either side, and the background hour.
+keep_between:
+  - [2019-05-16T13:28:00Z, 2019-05-16T14:17:00Z]
+  - [2019-05-17T14:13:00Z, 2019-05-17T15:02:00Z]
+  - [2019-05-15T14:15:00Z, 2019-05-15T15:00:00Z]
+max_records: {"*bin.86.gz": 8000000}   # the background is the hour within the part's first 8 million records
+# The attack windows from the engagement report (TA5.1 final report, E5, sections 9.3 and 10.4).
+attack_windows:
+  - {start: 2019-05-16T13:30:00Z, end: 2019-05-16T14:15:00Z}
+  - {start: 2019-05-17T14:15:00Z, end: 2019-05-17T15:00:00Z}
+
+min_enrichment: 2
+
+reference_techniques: [T1003.008, T1033, T1041, T1059.004, T1071.001, T1082, T1190]

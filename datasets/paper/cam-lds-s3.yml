@@ -1,0 +1,29 @@
+name: cam-lds-s3
+groups: [CAM-LDS]
+
+logs:                             # the scenario archives from Zenodo, not extracted
+  - ../../data/cam-lds/scenario_3_ssh_apt.zip
+  - ../../data/cam-lds/scenario_3_ssh_healthcheck.zip
+  - ../../data/cam-lds/scenario_3_ssh_puppet.zip
+  - ../../data/cam-lds/scenario_3_vnc_apt.zip
+  - ../../data/cam-lds/scenario_3_vnc_healthcheck.zip
+  - ../../data/cam-lds/scenario_3_vnc_puppet.zip
+host_level: [0, 1]                # host = <simulation>/<machine>
+binary_check_bytes: 512
+include: ["*/*/*.log", "*/*/*.log.*", "*/*/syslog", "*/*/syslog.[0-9]*", "*/*/messages", "*/*/debug", "*/*/dmesg"]
+exclude: ["*/journal/*", "*/suricata/*", "*/alerts/*", "*/configs/*", "*/templates/*", "*/__pycache__/*", "*/sysstat/*", "*.gz", "*.xz", "*.zip", "*.7z", "*.tar", "*.bz2", "*.journal", "*.pcap", "*.json", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.db", "*.sqlite", "*.pdf", "*.xlsx", "*.xls", "*.doc", "*.docx", "*.xml", "*.yml", "*.yaml", "*.ovpn", "*.pem", "*.crt", "*.key", "*.csr", "*.htm", "*.php", "*.sql", "*/faillog", "*/lastlog", "*/wtmp", "*/btmp", "*/btmp.1", "*/pacct"]
+year: 2025
+# One window per simulation: from the first to the last step start in
+# attacker/logs/attackmate.json, on every machine except attacker and wazuh.
+attack_windows:
+  - {start: 2025-12-12T10:28:22.693190+00:00, end: 2025-12-12T10:49:13.762295+00:00, hosts: [scenario_3_ssh_apt/corpdns, scenario_3_ssh_apt/inetfw, scenario_3_ssh_apt/linuxshare, scenario_3_ssh_apt/reposerver]}
+  - {start: 2025-12-11T14:28:03.325538+00:00, end: 2025-12-11T14:44:44.210010+00:00, hosts: [scenario_3_ssh_healthcheck/corpdns, scenario_3_ssh_healthcheck/inetfw, scenario_3_ssh_healthcheck/linuxshare, scenario_3_ssh_healthcheck/reposerver]}
+  - {start: 2025-12-12T12:42:33.203732+00:00, end: 2025-12-12T12:55:46.948177+00:00, hosts: [scenario_3_ssh_puppet/corpdns, scenario_3_ssh_puppet/inetfw, scenario_3_ssh_puppet/linuxshare, scenario_3_ssh_puppet/reposerver]}
+  - {start: 2025-12-12T18:07:53.665927+00:00, end: 2025-12-12T18:34:13.417531+00:00, hosts: [scenario_3_vnc_apt/corpdns, scenario_3_vnc_apt/inetfw, scenario_3_vnc_apt/linuxshare, scenario_3_vnc_apt/reposerver]}
+  - {start: 2025-12-12T14:12:22.659084+00:00, end: 2025-12-12T14:34:45.505062+00:00, hosts: [scenario_3_vnc_healthcheck/corpdns, scenario_3_vnc_healthcheck/inetfw, scenario_3_vnc_healthcheck/linuxshare, scenario_3_vnc_healthcheck/reposerver]}
+  - {start: 2025-12-14T19:31:51.503798+00:00, end: 2025-12-14T19:52:41.885196+00:00, hosts: [scenario_3_vnc_puppet/corpdns, scenario_3_vnc_puppet/inetfw, scenario_3_vnc_puppet/linuxshare, scenario_3_vnc_puppet/reposerver]}
+
+exclude_hosts: ["*/attacker"]
+min_enrichment: 2
+
+reference_techniques: [T1003.008, T1018, T1021.005, T1033, T1036.005, T1039, T1040, T1053.003, T1059, T1059.004, T1071.001, T1072, T1078.002, T1078.003, T1080, T1082, T1083, T1087.001, T1105, T1110.001, T1133, T1213, T1485, T1486, T1489, T1490, T1531, T1564.001, T1565.001, T1574]

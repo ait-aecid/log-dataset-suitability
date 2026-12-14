@@ -1,0 +1,17 @@
+name: optc-day1
+groups: [OpTC]
+
+format: ecar
+logs: ../../data/optc                # the three eCAR files below, or the 2019-09-23 archive holding them
+include: ["*sysclient0201.json.gz", "*sysclient0402.json.gz", "*sysclient0660.json.gz"]
+# The red team's day-1 window from the ground truth report, plus 10 minutes on either side.
+keep_between: [[2019-09-23T15:13:29Z, 2019-09-23T19:45:00Z]]
+# Records of the red team's agent processes and their children are attack rows.
+attack_processes:
+  sysclient0201: [5452, 2952]
+  sysclient0402: [3168]
+  sysclient0660: [880]
+
+min_enrichment: 2
+
+reference_techniques: [T1003.001, T1003.002, T1016, T1018, T1021.002, T1047, T1055, T1057, T1070.004, T1070.009, T1071.001, T1105, T1112, T1113, T1547.001, T1548.002]
