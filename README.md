@@ -309,4 +309,11 @@ https://github.com/mitre-attack/attack-stix-data and run
 
 ## License
 
-To be added.
+The code is licensed under the GNU General Public License v3.0; see [LICENSE](LICENSE).
+
+`config/attack_v18_1_data_components.json` is derived from MITRE ATT&CK® and is not
+covered by the GPL. It is provided under the
+[ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/):
+
+© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission
+of The MITRE Corporation.
